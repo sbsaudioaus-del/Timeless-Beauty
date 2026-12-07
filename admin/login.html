@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login | Timeless Beauty Perth</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-logo">
+      <img src="../assets/logo/logo.svg" alt="Timeless Beauty Perth Official Logo">
+    </div>
+    <h1>Admin Studio</h1>
+    <p class="login-sub">Sign in to manage services, portfolio gallery, testimonials, and website settings.</p>
+
+    <div id="login-error" class="alert alert-error" style="display:none;" role="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter admin username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn btn-gold btn-block" id="login-submit">Sign In</button>
+    </form>
+
+    <a href="../index.html" class="back-site-link">&larr; Return to Timeless Beauty Website</a>
+  </main>
+
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

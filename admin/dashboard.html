@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Timeless Beauty Perth</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo/logo-light.svg" alt="Timeless Beauty Official Logo">
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Sections">
+        <button type="button" class="tab-btn is-active" data-tab="services">Service Management</button>
+        <button type="button" class="tab-btn" data-tab="gallery">Gallery Management</button>
+        <button type="button" class="tab-btn" data-tab="testimonials">Testimonials</button>
+        <button type="button" class="tab-btn" data-tab="settings">Website Settings</button>
+        <button type="button" class="tab-btn" data-tab="security">Account Security</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:#FCF9F4;border-color:rgba(255,255,255,0.28);">
+          View Public Website
+        </a>
+        <button type="button" class="btn btn-gold" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle Menu">&#9776;</button>
+          <span id="admin-greeting" style="font-weight:600;">Timeless Beauty Admin</span>
+        </div>
+        <div id="global-status" style="font-size:0.86rem;color:var(--muted);"></div>
+      </header>
+
+      <main class="admin-content">
+        <div id="security-warning" class="security-banner" style="display:none;">
+          <span><strong>Security Notice:</strong> You are currently using the initial default password. Please update your password in Account Security.</span>
+          <button type="button" class="btn btn-dark btn-sm" id="goto-security-btn">Update Password</button>
+        </div>
+
+        <div id="dashboard-alert" class="alert" style="display:none;" role="status"></div>
+
+        <!-- TAB 1: SERVICES -->
+        <section id="tab-services" class="tab-panel is-active">
+          <div class="panel-header">
+            <h2>Service Management</h2>
+            <button type="button" class="btn btn-gold" id="add-service-btn">+ Add Service</button>
+          </div>
+          <div id="services-list" class="items-list"></div>
+        </section>
+
+        <!-- TAB 2: GALLERY -->
+        <section id="tab-gallery" class="tab-panel">
+          <div class="panel-header">
+            <h2>Gallery Management</h2>
+          </div>
+
+          <div class="card">
+            <h3>Categories</h3>
+            <form id="add-category-form" style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:0.75rem;">
+              <input type="text" id="new-category-name" placeholder="New category name (e.g. Bridal Soft Glam)" required style="flex:1;min-width:220px;padding:0.6rem 0.85rem;border-radius:8px;border:1px solid rgba(42,31,27,0.2);">
+              <button type="submit" class="btn btn-dark btn-sm">Add Category</button>
+            </form>
+            <div id="categories-list" class="category-chips"></div>
+          </div>
+
+          <div class="card">
+            <h3>Upload Photographs (Multiple Supported)</h3>
+            <form id="upload-gallery-form" class="form-grid" style="margin-top:0.85rem;">
+              <div class="form-group">
+                <label for="g-files">Select Photographs (JPG, PNG, WEBP — max 5MB each)</label>
+                <input type="file" id="g-files" name="images" accept="image/jpeg,image/png,image/webp" multiple required>
+              </div>
+              <div class="form-group">
+                <label for="g-category">Category</label>
+                <select id="g-category" name="category" required></select>
+              </div>
+              <div class="form-group">
+                <label for="g-title">Title (optional — auto-numbered if multiple)</label>
+                <input type="text" id="g-title" name="title" placeholder="e.g. Bridal Soft Glam">
+              </div>
+              <div class="form-group">
+                <label for="g-desc">Description</label>
+                <input type="text" id="g-desc" name="description" placeholder="Brief look description">
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-gold">Upload to Portfolio</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="gallery-admin-grid" class="admin-gallery-grid"></div>
+        </section>
+
+        <!-- TAB 3: TESTIMONIALS -->
+        <section id="tab-testimonials" class="tab-panel">
+          <div class="panel-header">
+            <h2>Testimonial Management</h2>
+            <button type="button" class="btn btn-gold" id="add-testimonial-btn">+ Add Testimonial</button>
+          </div>
+          <div id="testimonials-list" class="items-list"></div>
+        </section>
+
+        <!-- TAB 4: WEBSITE SETTINGS -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="panel-header">
+            <h2>Website Settings</h2>
+          </div>
+
+          <form id="settings-form" class="card">
+            <h3>Homepage Editorial Copy</h3>
+            <div class="form-grid" style="margin-top:0.75rem;">
+              <div class="form-group">
+                <label for="s-hero_eyebrow">Hero Eyebrow</label>
+                <input type="text" id="s-hero_eyebrow" name="hero_eyebrow">
+              </div>
+              <div class="form-group">
+                <label for="s-hero_heading">Hero Heading</label>
+                <input type="text" id="s-hero_heading" name="hero_heading">
+              </div>
+              <div class="form-group full">
+                <label for="s-hero_description">Hero Description</label>
+                <textarea id="s-hero_description" name="hero_description" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="s-hero_cta_primary">Hero Primary Button</label>
+                <input type="text" id="s-hero_cta_primary" name="hero_cta_primary">
+              </div>
+              <div class="form-group">
+                <label for="s-hero_cta_secondary">Hero Secondary Button</label>
+                <input type="text" id="s-hero_cta_secondary" name="hero_cta_secondary">
+              </div>
+              <div class="form-group">
+                <label for="s-about_heading">About Section Heading</label>
+                <input type="text" id="s-about_heading" name="about_heading">
+              </div>
+              <div class="form-group">
+                <label for="s-home_visit_heading">Home Visit Heading</label>
+                <input type="text" id="s-home_visit_heading" name="home_visit_heading">
+              </div>
+              <div class="form-group full">
+                <label for="s-about_body">About Timeless Beauty Copy</label>
+                <textarea id="s-about_body" name="about_body" rows="3"></textarea>
+              </div>
+              <div class="form-group full">
+                <label for="s-home_visit_description">Home Visit Description</label>
+                <textarea id="s-home_visit_description" name="home_visit_description" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="s-booking_cta_heading">Booking CTA Heading</label>
+                <input type="text" id="s-booking_cta_heading" name="booking_cta_heading">
+              </div>
+              <div class="form-group">
+                <label for="s-footer_tagline">Footer Tagline</label>
+                <input type="text" id="s-footer_tagline" name="footer_tagline">
+              </div>
+            </div>
+
+            <h3 style="margin-top:1.5rem;">WhatsApp, Contact &amp; Social Media</h3>
+            <div class="form-grid" style="margin-top:0.75rem;">
+              <div class="form-group">
+                <label for="s-whatsapp_number">WhatsApp Number (digits only, e.g. 61408423617)</label>
+                <input type="text" id="s-whatsapp_number" name="whatsapp_number">
+              </div>
+              <div class="form-group">
+                <label for="s-whatsapp_display">WhatsApp Display Number (e.g. +61 408 423 617)</label>
+                <input type="text" id="s-whatsapp_display" name="whatsapp_display">
+              </div>
+              <div class="form-group">
+                <label for="s-contact_email">Contact Email</label>
+                <input type="email" id="s-contact_email" name="contact_email">
+              </div>
+              <div class="form-group">
+                <label for="s-service_area">Perth Service Area</label>
+                <input type="text" id="s-service_area" name="service_area">
+              </div>
+              <div class="form-group">
+                <label for="s-instagram_url">Instagram URL</label>
+                <input type="url" id="s-instagram_url" name="instagram_url">
+              </div>
+              <div class="form-group">
+                <label for="s-facebook_url">Facebook URL</label>
+                <input type="url" id="s-facebook_url" name="facebook_url">
+              </div>
+              <div class="form-group">
+                <label for="s-tiktok_url">TikTok URL</label>
+                <input type="url" id="s-tiktok_url" name="tiktok_url">
+              </div>
+              <div class="form-group">
+                <label for="s-pinterest_url">Pinterest URL</label>
+                <input type="url" id="s-pinterest_url" name="pinterest_url">
+              </div>
+            </div>
+
+            <h3 style="margin-top:1.5rem;">SEO Metadata</h3>
+            <div class="form-grid" style="margin-top:0.75rem;">
+              <div class="form-group full">
+                <label for="s-seo_title">SEO Page Title</label>
+                <input type="text" id="s-seo_title" name="seo_title">
+              </div>
+              <div class="form-group full">
+                <label for="s-seo_description">SEO Meta Description</label>
+                <textarea id="s-seo_description" name="seo_description" rows="2"></textarea>
+              </div>
+              <div class="form-group full">
+                <label for="s-seo_keywords">SEO Keywords</label>
+                <textarea id="s-seo_keywords" name="seo_keywords" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="s-seo_canonical_url">Canonical URL</label>
+                <input type="url" id="s-seo_canonical_url" name="seo_canonical_url">
+              </div>
+              <div class="form-group">
+                <label for="s-seo_og_title">Open Graph Title</label>
+                <input type="text" id="s-seo_og_title" name="seo_og_title">
+              </div>
+              <div class="form-group full">
+                <label for="s-seo_og_description">Open Graph Description</label>
+                <textarea id="s-seo_og_description" name="seo_og_description" rows="2"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="margin-top:0.75rem;">Save All Website Settings</button>
+          </form>
+        </section>
+
+        <!-- TAB 5: ACCOUNT SECURITY -->
+        <section id="tab-security" class="tab-panel">
+          <div class="panel-header">
+            <h2>Account Security</h2>
+          </div>
+
+          <form id="security-form" class="card" style="max-width:560px;">
+            <p style="color:var(--muted);margin-top:0;">Update your admin username and password. Passwords must be at least 8 characters.</p>
+            <div class="form-group">
+              <label for="sec-username">Admin Username</label>
+              <input type="text" id="sec-username" name="newUsername" required>
+            </div>
+            <div class="form-group">
+              <label for="sec-current">Current Password *</label>
+              <input type="password" id="sec-current" name="currentPassword" required autocomplete="current-password">
+            </div>
+            <div class="form-group">
+              <label for="sec-new">New Password *</label>
+              <input type="password" id="sec-new" name="newPassword" required minlength="8" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn-gold">Update Credentials</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Service Modal -->
+  <div id="service-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="service-modal-title">Add Service</h3>
+        <button type="button" class="modal-close" data-close-modal="service-modal">&times;</button>
+      </div>
+      <form id="service-form" class="form-grid">
+        <input type="hidden" id="srv-id" name="id">
+        <div class="form-group">
+          <label for="srv-name">Service Name *</label>
+          <input type="text" id="srv-name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="srv-category">Category *</label>
+          <select id="srv-category" name="category" required>
+            <option value="makeup">Makeup</option>
+            <option value="hair">Hair Styling</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="srv-price">Price *</label>
+          <input type="text" id="srv-price" name="price" required placeholder="e.g. $240">
+        </div>
+        <div class="form-group">
+          <label for="srv-duration">Duration</label>
+          <input type="text" id="srv-duration" name="duration" placeholder="e.g. 60 mins">
+        </div>
+        <div class="form-group">
+          <label for="srv-order">Display Order</label>
+          <input type="number" id="srv-order" name="sort_order" min="0" value="1">
+        </div>
+        <div class="form-group">
+          <label for="srv-published">Status</label>
+          <select id="srv-published" name="is_published">
+            <option value="1">Published</option>
+            <option value="0">Unpublished (Draft)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="srv-desc">Description *</label>
+          <textarea id="srv-desc" name="description" rows="3" required></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="srv-image">Upload Service Image (JPG, PNG, WEBP)</label>
+          <input type="file" id="srv-image" name="image" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-gold btn-block">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery Edit Modal -->
+  <div id="gallery-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Edit Portfolio Photograph</h3>
+        <button type="button" class="modal-close" data-close-modal="gallery-modal">&times;</button>
+      </div>
+      <form id="gallery-edit-form" class="form-grid">
+        <input type="hidden" id="ge-id" name="id">
+        <div class="form-group full">
+          <label for="ge-title">Title *</label>
+          <input type="text" id="ge-title" name="title" required>
+        </div>
+        <div class="form-group">
+          <label for="ge-category">Category *</label>
+          <select id="ge-category" name="category" required></select>
+        </div>
+        <div class="form-group">
+          <label for="ge-published">Status</label>
+          <select id="ge-published" name="is_published">
+            <option value="1">Published</option>
+            <option value="0">Unpublished</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="ge-desc">Description</label>
+          <textarea id="ge-desc" name="description" rows="2"></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="ge-image">Replace Image (optional)</label>
+          <input type="file" id="ge-image" name="image" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-gold btn-block">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Testimonial Modal -->
+  <div id="testimonial-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="testimonial-modal-title">Add Testimonial</h3>
+        <button type="button" class="modal-close" data-close-modal="testimonial-modal">&times;</button>
+      </div>
+      <form id="testimonial-form" class="form-grid">
+        <input type="hidden" id="tst-id" name="id">
+        <div class="form-group">
+          <label for="tst-name">Client Name *</label>
+          <input type="text" id="tst-name" name="client_name" required placeholder="e.g. Sophia M.">
+        </div>
+        <div class="form-group">
+          <label for="tst-suburb">Perth Suburb</label>
+          <input type="text" id="tst-suburb" name="suburb" placeholder="e.g. Cottesloe, Perth">
+        </div>
+        <div class="form-group">
+          <label for="tst-service">Service</label>
+          <input type="text" id="tst-service" name="service_name" placeholder="e.g. Bridal Makeup">
+        </div>
+        <div class="form-group">
+          <label for="tst-published">Status</label>
+          <select id="tst-published" name="is_published">
+            <option value="1">Published</option>
+            <option value="0">Unpublished</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="tst-quote">Client Quote *</label>
+          <textarea id="tst-quote" name="quote" rows="4" required></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-gold btn-block">Save Testimonial</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>
